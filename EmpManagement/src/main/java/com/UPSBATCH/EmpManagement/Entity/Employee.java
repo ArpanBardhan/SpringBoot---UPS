@@ -1,12 +1,12 @@
 package com.UPSBATCH.EmpManagement.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.engine.spi.ManagedEntity;
 
 @Entity
 @Data
@@ -14,13 +14,19 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor // takes care of getter and setter
 public class Employee {
 
+    @NotBlank(message = "Name should not be EMPTY")
     private String name;
+    @NotBlank(message = "Branch Name should not be EMPTY")
     private String branch;
+    @NotBlank(message = "Email field cannor be Empty")@Email(message = "Enter a valid email")
     private String email;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @ManyToOne
+    Department department;
 
 //    public int getId() {
 //        return id;

@@ -1,31 +1,44 @@
 package com.UPSBATCH.EmpManagement.Entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import javax.annotation.processing.Generated;
+import java.util.List;
+
 @Entity
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class Department {
+    @NotBlank(message = "Departmnet Name Cannot be BLANK")
+    private String deptName;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int deptId;
-    private String deptName;
 
-    public int getDeptId() {
-        return deptId;
-    }
+    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL)  // to prevent the creation of an extra table in the db //cascade deleted a employee if a dept is deleted
+    @JsonIgnore // without this the postman request creates an infinite loop
+    List<Employee> employees;
 
-    public String getDeptName() {
-        return deptName;
-    }
-
-    public void setDeptId(int deptId) {
-        this.deptId = deptId;
-    }
-
-    public void setDeptName(String deptName) {
-        this.deptName = deptName;
-    }
+//    public int getDeptId() {
+//        return deptId;
+//    }
+//
+//    public String getDeptName() {
+//        return deptName;
+//    }
+//
+//    public void setDeptId(int deptId) {
+//        this.deptId = deptId;
+//    }
+//
+//    public void setDeptName(String deptName) {
+//        this.deptName = deptName;
+//    }
 }

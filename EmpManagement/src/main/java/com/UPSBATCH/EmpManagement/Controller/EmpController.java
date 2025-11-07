@@ -1,18 +1,26 @@
 package com.UPSBATCH.EmpManagement.Controller;
 
+import com.UPSBATCH.EmpManagement.Entity.Department;
 import com.UPSBATCH.EmpManagement.Entity.Employee;
 import com.UPSBATCH.EmpManagement.Service.EmployeeService;
 import com.UPSBATCH.EmpManagement.Service.EmployeeServiceImpl;
+import com.UPSBATCH.EmpManagement.repository.DeptRepository;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Objects;
 
 @RestController
 public class EmpController {
 
     @Autowired
     EmployeeService emp;
+
+    @Autowired
+    DeptRepository deptRepo;
 
     @GetMapping("/saveetha")
     String message(){
@@ -29,9 +37,17 @@ public class EmpController {
         return emp.getAll();
     }
 
-    @PostMapping("/createemployee")
-    public Employee createEmployee(@RequestBody Employee employee){
-        return emp.createEmployee(employee);
+    @PostMapping("/createemployee/{deptId}")
+    public Employee createEmployee(@Valid @RequestBody Employee employee, @PathVariable int deptId){
+        //@valid validates the error or else throws ConstraintValidation Error
+        Department dept = deptRepo.findById(deptId).get();
+        if(!Objects.isNull(dept)){
+            employee.setDepartment(dept);
+            return emp.createEmployee(employee);
+        }else{
+            return null;
+        }
+
     }
 
     @GetMapping("/getbyid/{id}")

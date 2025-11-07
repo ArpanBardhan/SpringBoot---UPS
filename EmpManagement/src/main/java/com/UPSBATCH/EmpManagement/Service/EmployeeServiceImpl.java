@@ -2,6 +2,7 @@ package com.UPSBATCH.EmpManagement.Service;
 
 
 import com.UPSBATCH.EmpManagement.Entity.Employee;
+import com.UPSBATCH.EmpManagement.Exception.ResourceNotFoundException;
 import com.UPSBATCH.EmpManagement.repository.EmpRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -23,7 +24,7 @@ public class EmployeeServiceImpl implements EmployeeService{
     }
 
     public Employee getById(int id) {
-        return repo.findById(id).get();
+        return repo.findById(id).orElseThrow(()-> new ResourceNotFoundException("Employee is not Found with id : " + id));
     }
 
     public void deleteById(int id) {
