@@ -1,8 +1,9 @@
 package com.UPSBATCH.EmpManagement.Controller;
 
+import com.UPSBATCH.EmpManagement.DTO.DepartmentDTO;
 import com.UPSBATCH.EmpManagement.Entity.Department;
-import com.UPSBATCH.EmpManagement.Entity.Employee;
 import com.UPSBATCH.EmpManagement.Service.DeptService;
+import com.UPSBATCH.EmpManagement.Service.DeptServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,12 +16,15 @@ public class DeptController {
     DeptService dept;
 
     @GetMapping("/getdepartments")
-    public List<Department> getAllDept(){
+//    public List<Department> getAllDept(){
+//        return dept.getAllDept();
+//    }
+    public List<DepartmentDTO> getALLDept(){
         return dept.getAllDept();
     }
 
     @PostMapping("/createdept")
-    public Department createDept(@RequestBody Department department){
+    public DepartmentDTO createDept(@RequestBody Department department){
         return dept.createDept(department);
     }
 

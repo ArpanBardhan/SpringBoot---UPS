@@ -1,5 +1,6 @@
 package com.UPSBATCH.EmpManagement.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -20,12 +21,14 @@ public class Employee {
     private String branch;
     @NotBlank(message = "Email field cannor be Empty")@Email(message = "Enter a valid email")
     private String email;
-
+    @NotBlank(message = "password should not be BLANK")
+    private String password;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     @ManyToOne
+            @JsonIgnore
     Department department;
 
 //    public int getId() {

@@ -18,6 +18,9 @@ public class Department {
     @NotBlank(message = "Departmnet Name Cannot be BLANK")
     private String deptName;
 
+    @NotBlank(message = "Department password cannot be NULL")
+    private String password;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int deptId;

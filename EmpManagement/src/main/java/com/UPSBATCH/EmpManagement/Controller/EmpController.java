@@ -1,5 +1,7 @@
 package com.UPSBATCH.EmpManagement.Controller;
 
+import com.UPSBATCH.EmpManagement.DTO.DepartmentDTO;
+import com.UPSBATCH.EmpManagement.DTO.EmployeeDTO;
 import com.UPSBATCH.EmpManagement.Entity.Department;
 import com.UPSBATCH.EmpManagement.Entity.Employee;
 import com.UPSBATCH.EmpManagement.Service.EmployeeService;
@@ -33,25 +35,44 @@ public class EmpController {
     }
 
     @GetMapping("/getallstudents")
-    public List<Employee> getStudents(){
+    public List<EmployeeDTO> getStudents(){
         return emp.getAll();
     }
 
     @PostMapping("/createemployee/{deptId}")
-    public Employee createEmployee(@Valid @RequestBody Employee employee, @PathVariable int deptId){
+    public EmployeeDTO createEmployee(@Valid @RequestBody Employee employee, @PathVariable int deptId){
         //@valid validates the error or else throws ConstraintValidation Error
         Department dept = deptRepo.findById(deptId).get();
         if(!Objects.isNull(dept)){
             employee.setDepartment(dept);
-            return emp.createEmployee(employee);
+            Employee newEmployee = emp.createEmployee(employee);
+            EmployeeDTO employeeDTO = new EmployeeDTO();
+            employeeDTO.setId(newEmployee.getId());
+//            employeeDTO.setDepartment(newEmployee.getDepartment());
+//            employeeDTO.setBranch(newEmployee.getBranch());
+//            employeeDTO.setEmail(newEmployee.getEmail());  // this was used before DepartmentDTO was applied in EmployeeDTO
+
+            DepartmentDTO departmentDTO = new DepartmentDTO();
+            departmentDTO.setDeptId(dept.getDeptId());
+            departmentDTO.setDeptName(dept.getDeptName());
+            departmentDTO.setEmployeesCount(dept.getEmployees() != null ? dept.getEmployees().size() : 0);
+            return employeeDTO;
         }else{
             return null;
         }
 
+//        Employee newEmployee = emp.createEmployee(employee);
+//        EmployeeDTO employeeDTO = new EmployeeDTO();
+//        employeeDTO.setId(newEmployee.getId());
+//        employeeDTO.setDepartment(newEmployee.getDepartment());
+//        employeeDTO.setBranch(newEmployee.getBranch());
+//        employeeDTO.setEmail(newEmployee.getEmail());
+//        return employeeDTO;
+
     }
 
     @GetMapping("/getbyid/{id}")
-    public Employee getById(@PathVariable int id){
+    public EmployeeDTO getById(@PathVariable int id){
         return emp.getById(id);
     }
 

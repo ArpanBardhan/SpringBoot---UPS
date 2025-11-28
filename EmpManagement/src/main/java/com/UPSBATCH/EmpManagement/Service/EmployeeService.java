@@ -1,16 +1,17 @@
 package com.UPSBATCH.EmpManagement.Service;
 
+import com.UPSBATCH.EmpManagement.DTO.EmployeeDTO;
 import com.UPSBATCH.EmpManagement.Entity.Employee;
 
 import java.util.List;
 
 public interface EmployeeService {
 
-    List<Employee> getAll();
+    List<EmployeeDTO> getAll();
 
     Employee createEmployee(Employee employee);
 
-    Employee getById(int id);
+    EmployeeDTO getById(int id);
 
     void deleteById(int id);
 
